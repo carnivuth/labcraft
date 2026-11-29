@@ -78,8 +78,7 @@ dev_machine ->> github_repo: push chainges
 loop every x minutes
 docker_cloud ->> github_repo: fetch changes
 alt changes
-docker_cloud ->> docker_cloud: run middleware
-docker_cloud ->> docker_cloud: run workflow based on the file that was modified
+docker_cloud ->> docker_cloud: run playbooks
 end
 end
 ```
