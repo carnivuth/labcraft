@@ -43,7 +43,7 @@ resolvelib==1.2.1
 rpds-py==2026.6.3
 ruamel.yaml==0.19.1
 subprocess-tee==0.4.2
-urllib3==2.7.0
+urllib3==2.8.0
 wcmatch==10.2.1
 wcwidth==0.8.2
 yamllint==1.38.0
