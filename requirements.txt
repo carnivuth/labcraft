@@ -47,4 +47,4 @@ urllib3==2.7.0
 wcmatch==10.2.1
 wcwidth==0.8.2
 yamllint==1.38.0
-yarl==1.24.2
+yarl==1.25.1
