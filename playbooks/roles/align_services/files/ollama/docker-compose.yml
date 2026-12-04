@@ -2,7 +2,7 @@
 services:
   ollama:
     container_name: ollama
-    image: ollama/ollama:0.40.19-rocm
+    image: ollama/ollama:0.40.21-rocm
     devices:
       - /dev/kfd:/dev/kfd
       - /dev/dri:/dev/dri
