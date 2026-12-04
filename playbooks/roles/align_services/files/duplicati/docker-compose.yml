@@ -27,7 +27,9 @@ services:
       - "homepage.icon=duplicati.svg"
       - "homepage.href=https://${HOST}"
       - "homepage.description=Backup solution"
-
+      - "homepage.widget.type=duplicati"
+      - "homepage.widget.url=https://${HOST}"
+      - "homepage.widget.password=${DUPLICATI__WEBSERVICE_PASSWORD}"
 networks:
   monitoring:
     name: monitoring
