@@ -12,7 +12,7 @@ services:
       - /mnt/data/homepage/etc:/app/config
 
     environment:
-      HOMEPAGE_ALLOWED_HOSTS: "${HOST}:443" # required, may need port. See gethomepage.dev/installation/#homepage_allowed_hosts
+      - "HOMEPAGE_ALLOWED_HOSTS=${HOST}"
 
     labels:
       - "traefik.enable=true"
