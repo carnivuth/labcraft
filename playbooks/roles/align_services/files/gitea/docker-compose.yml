@@ -4,6 +4,8 @@ services:
     container_name: gitea
     restart: unless-stopped
     user: ${PUID_GITEA}
+    networks:
+      - services
     volumes:
       - /mnt/data/gitea/data:/var/lib/gitea
       - /mnt/data/gitea/etc:/etc/gitea
@@ -12,11 +14,10 @@ services:
     labels:
       # traefik labels
       - "traefik.enable=true"
-      - "traefik.http.services.gitea.loadbalancer.server.port=3000"
-      # default entrypoint with authelia authentincation
       - "traefik.http.routers.gitea.entrypoints=websecure"
-      - "traefik.http.routers.gitea.tls.certresolver=myresolver"
       - "traefik.http.routers.gitea.rule=Host(`${HOST}`)"
+      - "traefik.http.services.gitea.loadbalancer.server.port=3000"
+      - "traefik.http.routers.gitea.tls.certresolver=myresolver"
 
       # homepage labels
       - "homepage.group=Development"
