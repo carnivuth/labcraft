@@ -6,7 +6,7 @@ services:
     user: ${PUID_GITEA}
     volumes:
       - /mnt/data/gitea/data:/var/lib/gitea
-      - /mnt/data/gitea/config:/etc/gitea
+      - /mnt/data/gitea/etc:/etc/gitea
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     labels:
