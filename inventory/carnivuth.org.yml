@@ -42,8 +42,8 @@ all:
           mode: '0700'
           group: grafana
           recursive: true
-        - path: "{{ align_permissions_data_dir }}/metube"
-          owner: metube
-          mode: '0770'
+        - path: "{{ align_permissions_data_dir }}/gitea"
+          owner: gitea
+          mode: '0755'
           group: services
           recursive: true
