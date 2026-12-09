@@ -1,0 +1,30 @@
+services:
+  server:
+    image: docker.gitea.com/gitea:28.4.0-rootless
+    container_name: gitea
+    restart: unless-stopped
+    user: ${PUID_GITEA}
+    volumes:
+      - /mnt/data/gitea/data:/var/lib/gitea
+      - /mnt/data/gitea/config:/etc/gitea
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    labels:
+      # traefik labels
+      - "traefik.enable=true"
+      - "traefik.http.services.gitea.loadbalancer.server.port=3000"
+      # default entrypoint with authelia authentincation
+      - "traefik.http.routers.gitea.entrypoints=websecure"
+      - "traefik.http.routers.gitea.tls.certresolver=myresolver"
+      - "traefik.http.routers.gitea.rule=Host(`${HOST}`)"
+
+      # homepage labels
+      - "homepage.group=Development"
+      - "homepage.name=Gitea"
+      - "homepage.icon=gitea.svg"
+      - "homepage.href=https://${HOST}"
+      - "homepage.description=github mirror"
+networks:
+  services:
+    name: services
+    external: true
