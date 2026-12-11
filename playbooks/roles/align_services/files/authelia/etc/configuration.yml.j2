@@ -234,7 +234,8 @@ identity_providers:
 
       - client_id: '{{ vault_authelia_oauth_opencloud_desktop_client_id }}'
         client_name: 'openCloud'
-        public: true authorization_policy: 'opencloud'
+        public: true
+        authorization_policy: 'opencloud'
         require_pkce: true
         pkce_challenge_method: 'S256'
         scopes:
