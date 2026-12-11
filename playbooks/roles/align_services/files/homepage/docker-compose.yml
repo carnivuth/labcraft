@@ -1,7 +1,7 @@
 services:
   homepage:
     restart: unless-stopped
-    image: gethomepage/homepage:v2.9.1
+    image: gethomepage/homepage:v2.10.0
     container_name: homepage
     networks:
       - services
