@@ -7,3 +7,4 @@ collections:
   - community.docker
 roles:
   - geerlingguy.docker
+  - carnivuth.krawl_banner

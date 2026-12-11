@@ -22,7 +22,8 @@
         - cd
         - dns
 
-    - role: ban_krawl_ips
+    - role: carnivuth.krawl_banner
+      become: true
       tags:
         - security
 

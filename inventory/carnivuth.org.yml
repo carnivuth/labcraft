@@ -9,7 +9,15 @@ docker_clouds:
 all:
   hosts:
     torterra.carnivuth.org:
+
       ansible_connection: "{{ 'local' if lookup('ansible.builtin.pipe','hostname') == 'torterra' else 'ssh' }}"
+
+      krawl_banner_firewall_type: iptables
+      krawl_banner_telegram_token: "{{ vault_telegram_token }}"
+      krawl_banner_telegram_chat_id: "{{ vault_telegram_chat_id }}"
+      krawl_banner_urls:
+        - "https://krawl.carnivuth.org/zai6ieGh7aeNg8Oi"
+
       align_permissions_data_dir: /mnt/data
       align_permissions_files:
         - path: "{{ align_permissions_data_dir }}/grafana"
