@@ -1,0 +1,21 @@
+---
+services:
+  storagebox-exporter:
+    image: ghcr.io/crstian19/prometheus-storagebox-exporter:v0.8.2
+    container_name: storagebox-exporter
+    restart: unless-stopped
+    environment:
+      - LISTEN_ADDRESS=:9509
+      - METRICS_PATH=/metrics
+    healthcheck:
+      test: ["CMD", "/prometheus-storagebox-exporter", "--version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - monitoring
+
+networks:
+  monitoring:
+    external: true
