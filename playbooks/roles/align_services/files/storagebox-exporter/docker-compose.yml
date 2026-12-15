@@ -7,6 +7,9 @@ services:
     environment:
       - LISTEN_ADDRESS=:9509
       - METRICS_PATH=/metrics
+    env_file: .env
+    expose:
+      - 9509
     healthcheck:
       test: ["CMD", "/prometheus-storagebox-exporter", "--version"]
       interval: 30s
