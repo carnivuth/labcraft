@@ -57,6 +57,12 @@ scrape_configs:
     static_configs:
       - targets: ['node_exporter:9100']
 
+  - job_name: node-exporter
+    scrape_interval: 5s
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['storagebox-exporter:9509']
+
   - job_name: immich_api
     static_configs:
       - targets: ['immich:8081']
@@ -64,4 +70,3 @@ scrape_configs:
   - job_name: immich_microservices
     static_configs:
       - targets: ['immich:8082']
-
