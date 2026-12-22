@@ -53,7 +53,7 @@ services:
     networks:
       - immich
     container_name: immich-redis
-    image: docker.io/valkey/valkey:9@sha256:8e8d64b405ce18f41b8e5ee20aa4687a8ed0022d1298f2ce31cdcf3a76e09411
+    image: docker.io/valkey/valkey:9@sha256:4f4df4329a2987d49cc51196136f523cbba2f8bd331cca23a7d85ca058e2d28d
     healthcheck:
       test: redis-cli ping || exit 1
     restart: always
