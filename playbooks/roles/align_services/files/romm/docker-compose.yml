@@ -44,7 +44,7 @@ services:
   romm-database:
     networks:
       - romm
-    image: postgres:17.11-alpine3.24
+    image: postgres:17.12-alpine3.24
     security_opt:
       - no-new-privileges:true
     container_name: romm-database
