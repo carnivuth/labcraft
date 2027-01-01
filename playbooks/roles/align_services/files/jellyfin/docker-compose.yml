@@ -12,6 +12,8 @@ services:
       - /mnt/data/jellyfin/cache:/cache
       - /mnt/data/jellyfin/media:/media
       - /mnt/data/jellyfin/etc:/config
+    devices:
+      - "/dev/dri:/dev/dri"
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.jellyfin.entrypoints=websecure"
