@@ -2,10 +2,11 @@
 services:
   immich:
     container_name: immich
-    image: ghcr.io/immich-app/immich-server:v3.4.2
+    image: ghcr.io/immich-app/immich-server:v4.0.1
     env_file: .env
     volumes:
       - /mnt/data/immich/data:/data
+      - /mnt/cache/immich/cache:/cache
       - /etc/localtime:/etc/localtime:ro
     networks:
       - services
@@ -62,7 +63,7 @@ services:
     networks:
       - immich
     container_name: immich-database
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
     env_file: .env
     environment:
       POSTGRES_USER: immich
