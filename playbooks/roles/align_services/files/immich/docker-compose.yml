@@ -43,7 +43,7 @@ services:
     networks:
       - immich
     container_name: immich-machine-learning
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
+    image: ghcr.io/immich-app/immich-machine-learning:v3.4.3
     volumes:
       - model-cache:/cache
     restart: always
