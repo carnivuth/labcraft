@@ -1,20 +1,33 @@
 # Documentation for the environment variables: https://recipes.musicavis.ca/docs/installation/docker/#environment-variables
+
+
 services:
-  web:
-    image: reaper99/recipya:nightly
+  recipya:
     container_name: recipya
+    image: reaper99/recipya-rs:nightly
     restart: unless-stopped
+    env_file: .env
+    environment:
+      - RECIPYA_IS_DEMO=false
+      - RECIPYA_ALLOW_SIGNUPS=false
+      - RECIPYA_AUTOLOGIN=false
+      - RECIPYA_APP_ENV=prod
+      - RECIPYA_BASE_URL="https://${HOST}"
+      - RUST_LOG=debug,h2=warn,hyper_util=warn,rustls=warn,tower=warn,tonic=warn,tokio_cron_scheduler=off,reqwest=warn,hyper=warn
+      - DATABASE_HOST=recipya-db
+      - DATABASE_PORT=5432
+      - RECIPYA_MASTER_KEY_FILE=/home/recipya/config/master_key
+      - DATABASE_USER_FILE=/home/recipya/config/db_user
+      - DATABASE_PASSWORD_FILE=/home/recipya/config/db_password
     networks:
       - services
-    environment:
-      RECIPYA_SERVER_AUTOLOGIN: false
-      RECIPYA_SERVER_IS_DEMO: false
-      RECIPYA_SERVER_IS_PROD: true
-      RECIPYA_SERVER_NO_SIGNUPS: true
-      RECIPYA_SERVER_PORT: 8078
-      RECIPYA_SERVER_URL: "https://${HOST}"
+      - recipya
     volumes:
-      - "/mnt/data/recipya:/root/.config/Recipya"
+      - /mnt/data/recipya/data:/home/recipya/.local/share/Recipya
+      - /mnt/data/recipya/etc:/home/recipya/config/
+    depends_on:
+      recipya-db:
+        condition: service_healthy
     labels:
       # traefik labels
       - "traefik.enable=true"
@@ -30,14 +43,32 @@ services:
       - "homepage.icon=recipya.png"
       - "homepage.href=https://${HOST}"
       - "homepage.description=Recype library"
+    secrets:
+      - db_password
+      - db_user
+      - master_key
 
-      # diun labels
-      - "diun.enable=true"
-      - "diun.watch_repo=true"
-      - "diun.sort_tags=semver"
-      - "diun.max_tags=3"
+  recipya-db:
+    container_name: recipya-rs-db
+    image: reaper99/recipya-rs-db:nightly
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - recipya
+    environment:
+      - POSTGRES_DB=recipya
+    volumes:
+      - /mnt/data/recipya/database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$(cat /run/secrets/db_user)\" -d recipya"]
+      interval: 3s
+      timeout: 5s
+      retries: 10
 
 networks:
+  recipya:
+    name: recipya
+    driver: bridge
   services:
     name: services
     external: true
