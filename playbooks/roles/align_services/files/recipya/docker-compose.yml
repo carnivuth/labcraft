@@ -1,6 +1,3 @@
-# Documentation for the environment variables: https://recipes.musicavis.ca/docs/installation/docker/#environment-variables
-
-
 services:
   recipya:
     container_name: recipya
@@ -43,10 +40,6 @@ services:
       - "homepage.icon=recipya.png"
       - "homepage.href=https://${HOST}"
       - "homepage.description=Recype library"
-    secrets:
-      - db_password
-      - db_user
-      - master_key
 
   recipya-db:
     container_name: recipya-rs-db
