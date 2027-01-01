@@ -8,6 +8,7 @@ services:
     environment:
       - PUID=${PUID_VANILLA-COOKBOOK}
       - PGID=${PGID_VANILLA-COOKBOOK}
+      - ORIGIN=https://${HOST}
     networks:
       - services
     env_file:
