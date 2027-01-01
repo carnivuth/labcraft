@@ -6,16 +6,16 @@ services:
       - /mnt/data/vanilla-cookbook/db:/app/prisma/db
       - /mnt/data/vanilla-cookbook/data:/app/uploads
     environment:
-      - PUID=${PUID_VANILLA-COOKBOOK}
-      - PGID=${PGID_VANILLA-COOKBOOK}
-      - ORIGIN=https://${HOST}
+      - PUID=${PUID_VANILLA_COOKBOOK}
+      - PGID=${PGID_VANILLA_COOKBOOK}
+      - ORIGIN=https://${VANILLA_HOST}
     networks:
       - services
     env_file:
       - .env
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.vanilla-cookbook.rule=Host(`${HOST}`)"
+      - "traefik.http.routers.vanilla-cookbook.rule=Host(`${VANILLA_HOST}`)"
       - "traefik.http.services.vanilla-cookbook.loadbalancer.server.port=3000"
       - "traefik.http.routers.vanilla-cookbook.entrypoints=websecure"
       - "traefik.http.routers.vanilla-cookbook.tls=true"
@@ -24,7 +24,7 @@ services:
       - "homepage.group=Personal Cloud"
       - "homepage.name=Vanilla-cookbook"
       - "homepage.icon=vanilla-cookbook.svg"
-      - "homepage.href=https://${HOST}"
+      - "homepage.href=https://${VANILLA_HOST}"
       - "homepage.description=Recipe manager"
 
 networks:
