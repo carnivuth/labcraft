@@ -42,7 +42,7 @@ services:
       - "homepage.description=Recype library"
 
   recipya-db:
-    container_name: recipya-rs-db
+    container_name: recipya-db
     image: reaper99/recipya-rs-db:nightly
     restart: unless-stopped
     env_file: .env
