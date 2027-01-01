@@ -45,7 +45,7 @@ inventory/group_vars/all/vault.yml: playbooks inventory
 playbooks/roles/align_services/files/%:
 	mkdir -p '$@'
 	touch '$@/docker-compose.yml'
-	echo -e "PUID_$$(echo $@ | awk -F'/' '{print $$5 }'| tr '[:lower:]' '[:upper:]')={{ container_puid }}\nPGID_$$(echo $@ | awk -F'/' '{print $$5 }' | tr '[:lower:]' '[:upper:]')={{ container_pgid }}\nPGID_SERVICES={{ services_pgid }}\nHOST={{ container_host }}" > '$@/env.j2'
+	echo -e "PUID_$$(echo $@ | awk -F'/' '{print $$5 }'| tr '[:lower:]' '[:upper:]' | tr '-' '_' )={{ container_puid }}\nPGID_$$(echo $@ | awk -F'/' '{print $$5 }' | tr '[:lower:]' '[:upper:]' | tr '-' '_')={{ container_pgid }}\nPGID_SERVICES={{ services_pgid }}\nHOST={{ container_host }}" > '$@/env.j2'
 
 
 playbooks/roles/%/: env ~/.ansible/collections/ansible_collections/
