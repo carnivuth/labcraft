@@ -9,7 +9,6 @@ services:
       - PUID=${PUID_VANILLA_COOKBOOK}
       - PGID=${PGID_VANILLA_COOKBOOK}
       - ORIGIN=https://${VANILLA_HOST}
-      - OIDC_NAME=Authelia
     networks:
       - services
     env_file:
