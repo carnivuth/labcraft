@@ -1,6 +1,6 @@
 services:
   server:
-    image: docker.gitea.com/gitea:28.4.0-rootless
+    image: docker.gitea.com/gitea:28.5.0-rootless
     container_name: gitea
     restart: unless-stopped
     user: ${PUID_GITEA}
